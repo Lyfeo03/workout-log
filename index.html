@@ -405,6 +405,13 @@
   .det-add-btn:disabled{opacity:.4;cursor:not-allowed}
 
   .wd .dot.future{background:rgba(255,255,255,.35)}
+/* ---- 自訂動作大加號 ---- */
+.libcats{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:8px}
+.libcats .chip{flex:0 0 auto;height:34px;padding:0 14px;display:inline-flex;align-items:center}
+.libcats .addcustom{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:none;background:linear-gradient(135deg,#FFC0CB,#F2A0B5);color:#fff;font-size:26px;font-weight:500;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(242,160,181,.5);padding:0 0 2px;margin-left:2px}
+.libcats .addcustom:active{transform:scale(.92)}
+.libgroup{font-size:12px;color:#b98aa0;font-weight:600;padding:12px 2px 6px;letter-spacing:.5px;display:flex;align-items:center;gap:6px}
+.libgroup .gcount{font-weight:400;color:#d9b4c4;font-size:11px}
 </style>
 </head>
 <body>
@@ -533,27 +540,77 @@ const SPORTS=[
   {key:'stairs',name:'爬樓',icon:'🪜',met:8.8,distance:false,color:'#EAAFBF'},
   {key:'hiking',name:'爬山',icon:'🥾',met:7.3,distance:true,color:'#F0B8C8'},
   {key:'hiit',name:'HIIT',icon:'🔥',met:10,distance:false,color:'#EC9FB0'},
-  {key:'yoga',name:'瑜伽',icon:'🧘',met:3,distance:false,color:'#F5D0DC'}
+  {key:'yoga',name:'瑜伽',icon:'🧘',met:3,distance:false,color:'#F5D0DC'},
+  {key:'basketball',name:'籃球',icon:'🏀',met:8.0,distance:false,color:'#EEA8BC'},
+  {key:'badminton',name:'羽毛球',icon:'🏸',met:7.0,distance:false,color:'#F0B0C4'},
+  {key:'pingpong',name:'乒乓球',icon:'🏓',met:4.0,distance:false,color:'#F4BECC'},
+  {key:'tennis',name:'網球',icon:'🎾',met:7.3,distance:false,color:'#E9A9BE'},
+  {key:'soccer',name:'足球',icon:'⚽',met:7.0,distance:true,color:'#EBA3B8'},
+  {key:'fencing',name:'劍擊',icon:'🤺',met:6.0,distance:false,color:'#E0A0BE'},
+  {key:'ckd',name:'中國劍',icon:'🗡️',met:4.5,distance:false,color:'#E6B0C6'},
+  {key:'boxing',name:'拳擊',icon:'🥊',met:7.8,distance:false,color:'#EC9FB0'},
+  {key:'skating',name:'溜冰',icon:'⛸️',met:7.0,distance:false,color:'#F2C2D2'}
 ];
+/* ---------------- 動作庫 ---------------- */
 const EXERCISES=[
-  ['bench_press','杠铃卧推','胸','杠铃'],['incline_bench','上斜卧推','胸','杠铃'],['db_press','啞铃卧推','胸','啞铃'],
-  ['db_incline','上斜啞铃卧推','胸','啞铃'],['chest_fly','龍门夹胸','胸','绳索'],['pec_deck','蝴蝶機夹胸','胸','器械'],
-  ['pushup','俯卧撐','胸','自重'],['dip','雙杠臂屈伸','胸','自重'],
-  ['pullup','引體向上','背','自重'],['lat_pulldown','高位下拉','背','器械'],['barbell_row','杠铃劃船','背','杠铃'],
-  ['db_row','单臂啞铃劃船','背','啞铃'],['seated_row','坐姿劃船','背','器械'],['cable_row','绳索劃船','背','绳索'],
-  ['deadlift','硬拉','背','杠铃'],['face_pull','面拉','背','绳索'],['hyperextension','山羊挺身','背','器械'],
-  ['squat','杠铃深蹲','腿臀','杠铃'],['front_squat','前蹲','腿臀','杠铃'],['leg_press','腿舉','腿臀','器械'],
-  ['leg_extension','腿屈伸','腿臀','器械'],['leg_curl','腿弯舉','腿臀','器械'],['rdl','羅马尼亞硬拉','腿臀','杠铃'],
-  ['hip_thrust','臀推','腿臀','杠铃'],['lunge','箭步蹲','腿臀','啞铃'],['calf_raise','提踵','腿臀','器械'],
-  ['goblet_squat','高脚杯深蹲','腿臀','啞铃'],
-  ['ohp','杠铃推舉','肩','杠铃'],['db_shoulder_press','啞铃推舉','肩','啞铃'],['lateral_raise','啞铃側平舉','肩','啞铃'],
-  ['front_raise','前平舉','肩','啞铃'],['reverse_fly','反向飞鳥','肩','啞铃'],['upright_row','直立劃船','肩','杠铃'],
-  ['barbell_curl','杠铃弯舉','手臂','杠铃'],['db_curl','啞铃弯舉','手臂','啞铃'],['hammer_curl','锤式弯舉','手臂','啞铃'],
-  ['preacher_curl','牧师凳弯舉','手臂','器械'],['triceps_pushdown','绳索下壓','手臂','绳索'],['skull_crusher','仰卧臂屈伸','手臂','杠铃'],
-  ['overhead_ext','啞铃臂屈伸','手臂','啞铃'],
-  ['plank','平板支撐','核心','自重'],['crunch','卷腹','核心','自重'],['hanging_leg_raise','懸垂舉腿','核心','自重'],
-  ['cable_crunch','绳索卷腹','核心','绳索'],['russian_twist','俄羅斯轉體','核心','啞铃'],
-  ['farmer_walk','農夫行走','全身','啞铃'],['kettlebell_swing','壶铃搖擺','全身','壶铃']
+  /* 胸 */
+  ['bench_press','杠铃卧推','胸','杠铃'],['incline_bench','上斜杠铃卧推','胸','杠铃'],['decline_bench','下斜杠铃卧推','胸','杠铃'],
+  ['db_press','啞铃卧推','胸','啞铃'],['db_incline','上斜啞铃卧推','胸','啞铃'],['db_decline','下斜啞铃卧推','胸','啞铃'],
+  ['chest_fly','龙门夹胸','胸','绳索'],['low_cable_fly','低位龙门夹胸','胸','绳索'],['pec_deck','蝴蝶机夹胸','胸','器械'],
+  ['machine_press','器械推胸','胸','器械'],['incline_machine_press','器械上斜推胸','胸','器械'],
+  ['pushup','俯卧撑','胸','自重'],['incline_pushup','上斜俯卧撑','胸','自重'],['decline_pushup','下斜俯卧撑','胸','自重'],
+  ['dip','双杠臂屈伸','胸','自重'],['db_pullover','啞铃上拉','胸','啞铃'],['smith_bench','史密斯卧推','胸','器械'],
+  ['landmine_press','地雷管推胸','胸','杠铃'],['svend_press','哑铃夹胸','胸','啞铃'],
+
+  /* 背 */
+  ['pullup','引体向上','背','自重'],['chinup','反手引体向上','背','自重'],['assisted_pullup','辅助引体','背','器械'],
+  ['lat_pulldown','高位下拉','背','器械'],['close_grip_pulldown','窄距下拉','背','器械'],['straight_arm_pulldown','直臂下拉','背','绳索'],
+  ['barbell_row','杠铃划船','背','杠铃'],['tbar_row','T杆划船','背','杠铃'],['pendlay_row','爆发划船','背','杠铃'],
+  ['db_row','单臂哑铃划船','背','啞铃'],['chest_supported_row','胸托哑铃划船','背','啞铃'],
+  ['seated_row','坐姿划船','背','器械'],['machine_row','器械划船','背','器械'],['cable_row','绳索划船','背','绳索'],
+  ['deadlift','硬拉','背','杠铃'],['rack_pull','架上硬拉','背','杠铃'],['face_pull','面拉','背','绳索'],
+  ['hyperextension','山羊挺身','背','器械'],['good_morning','早安式','背','杠铃'],['reverse_pec_deck','反向蝴蝶機','背','器械'],
+  ['wide_grip_row','宽握划船','背','器械'],
+
+  /* 腿臀 */
+  ['squat','杠铃深蹲','腿臀','杠铃'],['front_squat','前蹲','腿臀','杠铃'],['back_squat_pause','停顿深蹲','腿臀','杠铃'],
+  ['box_squat','箱式深蹲','腿臀','杠铃'],['hack_squat','哈克深蹲','腿臀','器械'],['smith_squat','史密斯深蹲','腿臀','器械'],
+  ['leg_press','腿举','腿臀','器械'],['leg_extension','腿屈伸','腿臀','器械'],['leg_curl','腿弯举','腿臀','器械'],
+  ['seated_leg_curl','坐姿腿弯举','腿臀','器械'],['rdl','罗马尼亚硬拉','腿臀','杠铃'],['single_leg_rdl','单腿硬拉','腿臀','啞铃'],
+  ['hip_thrust','臀推','腿臀','杠铃'],['glute_bridge','臀桥','腿臀','自重'],['hip_abduction','髋外展','腿臀','器械'],
+  ['hip_adduction','髋内收','腿臀','器械'],['lunge','箭步蹲','腿臀','啞铃'],['walking_lunge','行走箭步蹲','腿臀','啞铃'],
+  ['bulgarian_split','保加利亚分腿蹲','腿臀','啞铃'],['step_up','箱上台阶','腿臀','啞铃'],
+  ['calf_raise','站姿提踵','腿臀','器械'],['seated_calf','坐姿提踵','腿臀','器械'],['goblet_squat','高脚杯深蹲','腿臀','啞铃'],
+  ['sumo_deadlift','相扑硬拉','腿臀','杠铃'],['reverse_lunge','后撤箭步蹲','腿臀','啞铃'],
+
+  /* 肩 */
+  ['ohp','杠铃推举','肩','杠铃'],['seated_db_press','坐姿哑铃推举','肩','啞铃'],['db_shoulder_press','哑铃推举','肩','啞铃'],
+  ['arnold_press','阿诺德推举','肩','啞铃'],['machine_shoulder_press','器械肩推','肩','器械'],['smith_ohp','史密斯肩推','肩','器械'],
+  ['lateral_raise','哑铃侧平举','肩','啞铃'],['cable_lateral','绳索侧平举','肩','绳索'],['machine_lateral','器械侧平举','肩','器械'],
+  ['front_raise','前平举','肩','啞铃'],['reverse_fly','反向飞鸟','肩','啞铃'],['rear_delt_machine','器械后束','肩','器械'],
+  ['upright_row','直立划船','肩','杠铃'],['shrug','耸肩','肩','啞铃'],['barbell_shrug','杠铃耸肩','肩','杠铃'],
+  ['pike_pushup','屈体俯卧撑','肩','自重'],
+
+  /* 手臂 */
+  ['barbell_curl','杠铃弯举','手臂','杠铃'],['ez_curl','EZ杠弯举','手臂','杠铃'],['db_curl','哑铃弯举','手臂','啞铃'],
+  ['hammer_curl','锤式弯举','手臂','啞铃'],['incline_curl','上斜哑铃弯举','手臂','啞铃'],['concentration_curl','集中弯举','手臂','啞铃'],
+  ['preacher_curl','牧师凳弯举','手臂','器械'],['cable_curl','绳索弯举','手臂','绳索'],['spider_curl','蜘蛛弯举','手臂','啞铃'],
+  ['triceps_pushdown','绳索下压','手臂','绳索'],['rope_pushdown','绳索过顶下压','手臂','绳索'],['overhead_ext','哑铃臂屈伸','手臂','啞铃'],
+  ['skull_crusher','仰卧臂屈伸','手臂','杠铃'],['close_grip_bench','窄距卧推','手臂','杠铃'],['bench_dip','椅上臂屈伸','手臂','自重'],
+  ['kickback','哑铃后踢','手臂','啞铃'],['wrist_curl','腕弯举','手臂','啞铃'],['reverse_curl','反握弯举','手臂','杠铃'],
+
+  /* 核心 */
+  ['plank','平板支撑','核心','自重'],['side_plank','侧平板','核心','自重'],['crunch','卷腹','核心','自重'],
+  ['situp','仰卧起坐','核心','自重'],['hanging_leg_raise','悬垂举腿','核心','自重'],['lying_leg_raise','仰卧举腿','核心','自重'],
+  ['cable_crunch','绳索卷腹','核心','绳索'],['russian_twist','俄罗斯转体','核心','啞铃'],['ab_wheel','健腹轮','核心','器械'],
+  ['mountain_climber','登山跑','核心','自重'],['dead_bug','死虫式','核心','自重'],['bicycle_crunch','单车卷腹','核心','自重'],
+  ['back_extension','罗马椅挺身','核心','器械'],['hanging_knee_raise','悬垂屈膝举腿','核心','自重'],['wood_chop','绳索砍伐','核心','绳索'],
+
+  /* 全身 */
+  ['farmer_walk','农夫行走','全身','啞铃'],['kettlebell_swing','壶铃摇摆','全身','壶铃'],['clean_press','壶铃上搏推','全身','壶铃'],
+  ['burpee','波比跳','全身','自重'],['thruster','哑铃推举深蹲','全身','啞铃'],['turkish_getup','土耳其起身','全身','壶铃'],
+  ['sled_push','推雪橇','全身','器械'],['battle_rope','战绳','全身','绳索'],['tire_flip','翻轮胎','全身','器械'],
+  ['bear_crawl','熊爬','全身','自重'],['box_jump','跳箱','全身','自重'],['clean_pull','高翻','全身','杠铃']
 ].map(a=>({id:a[0],name:a[1],muscle:a[2],equipment:a[3]}));
 const MUSCLES=['胸','背','腿臀','肩','手臂','核心','全身'];
 
@@ -985,26 +1042,32 @@ function saveTemplate(){
   toast('範本已儲存，明天在首頁一點開練');
 }
 
+
 function renderLib(hist){
-  const all=allExercises().filter(e=>(state.libM==='全部'||e.muscle===state.libM)&&(!state.libQ||e.name.indexOf(state.libQ)>=0));
+  const q=state.libQ;
+  const all=allExercises().filter(e=>(state.libM==='全部'||e.muscle===state.libM)&&(!q||e.name.indexOf(q)>=0));
+  const showGrouped=(state.libM==='全部'&&!q);
+  const itemHtml=e=>{const added=state.exs.some(x=>x.exId===e.id);return `<div class="libitem" data-add="${e.id}" style="${added?'opacity:.45':''}"><div><b style="font-size:14px">${e.name}</b><div class="sub">${e.equipment}${e.custom?' · 自定義':''}</div></div><span style="color:var(--primary);font-size:18px">${added?'✓':'+'}</span></div>`};
   const wrap=document.createElement('div');
   wrap.innerHTML=`<div class="mask" id="mk"></div><div class="sheet">
     <div class="row"><b style="font-size:17px">加動作</b><span id="cl" style="cursor:pointer;color:#9ca3af;padding:4px 8px">✕</span></div>
     <input class="txt" id="q" placeholder="搜尋動作名，如 卧推 / 深蹲" value="${esc(state.libQ)}" style="margin-top:10px"/>
-    <div class="chips" style="margin-top:8px"><button class="chip ${state.libM==='全部'?'active':''}" data-m="全部">全部</button>
-      ${MUSCLES.map(m=>`<button class="chip ${state.libM===m?'active':''}" data-m="${m}">${m}</button>`).join('')}</div>
-    <div class="liblist">${all.map(e=>{const added=state.exs.some(x=>x.exId===e.id);
-      return `<div class="libitem" data-add="${e.id}" style="${added?'opacity:.45':''}"><div><b style="font-size:14px">${e.name}</b>
-        <div class="sub">${e.muscle} · ${e.equipment}${e.custom?' · 自定義':''}</div></div><span style="color:var(--primary);font-size:18px">${added?'✓':'+'}</span></div>`}).join('')||'<div class="sub" style="padding:20px;text-align:center">搵唔到，試嚇自己新增</div>'}</div>
-    <div class="ghost-btn" id="addCustom" style="margin-top:10px">＋ 自訂動作</div>
+    <div class="libcats">
+      <button class="chip ${state.libM==='全部'?'active':''}" data-m="全部">全部</button>
+      ${MUSCLES.map(m=>`<button class="chip ${state.libM===m?'active':''}" data-m="${m}">${m}</button>`).join('')}
+      <button class="addcustom" id="addCustom" title="自訂動作（加到「${state.libM==='全部'?'全身':state.libM}」）">+</button>
+    </div>
+    <div class="liblist">${(showGrouped
+      ? MUSCLES.map(m=>{const g=all.filter(e=>e.muscle===m);return g.length?`<div class="libgroup">${m}<span class="gcount">${g.length}</span></div>`+g.map(x=>itemHtml(x)).join(''):''}).join('')
+      : all.map(x=>itemHtml(x)).join('')) || '<div class="sub" style="padding:20px;text-align:center">搵唔到，試嚇自己新增</div>'}</div>
   </div>`;
   app.appendChild(wrap);
   const close=()=>{state.libOpen=false;render()};
   document.querySelector('#mk').onclick=close;
   document.querySelector('#cl').onclick=close;
-  const q=document.querySelector('#q');
-  q.oninput=e=>{state.libQ=e.target.value;};
-  q.onchange=e=>{state.libQ=e.target.value;render();};
+  const qEl=document.querySelector('#q');
+  qEl.oninput=e=>{state.libQ=e.target.value;};
+  qEl.onchange=e=>{state.libQ=e.target.value;render();};
   document.querySelector('#addCustom').onclick=()=>{
     const name=prompt('動作名稱（例如：器械推胸 / 单臂绳索下拉）');
     if(!name)return;
