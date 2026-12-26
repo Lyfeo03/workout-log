@@ -1013,7 +1013,7 @@ function renderStrength(){
       sets:x.sets.map(s=>({weightKg:+s.w||0,reps:+s.r||0,isWarmup:!!s.warm}))}));
     if(!exercises.length){ toast('先加動作'); return; }
     const mins=Math.max(1,+state.minutes||45);
-    const s=store.get(state.editDate)||{date:state.today,entries:[]};
+    const s=store.get(state.editDate)||{date:state.editDate,entries:[]};
     const entry={id:state.editing||'s'+Date.now(),type:'strength',durationMin:mins,exercises,calories:kcal(5,mins)};
     s.entries=(s.entries||[]).some(e=>e.id===state.editing)
       ? s.entries.map(e=>e.id===state.editing?entry:e)
